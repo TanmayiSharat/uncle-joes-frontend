@@ -1,0 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-coffee-accent: #6F4E37;
+  --color-coffee-bg: #F8F7F5;
+  --color-coffee-text: #2D2424;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-[#E5E1DA]/50;
+  }
+  
+  .status-badge {
+    @apply text-[10px] px-2 py-0.5 rounded-full uppercase font-bold tracking-wider;
+  }
+
+  .coffee-accent-text {
+    @apply text-[#6F4E37];
+  }
+
+  .coffee-accent-bg {
+    @apply bg-[#6F4E37];
+  }
+}
