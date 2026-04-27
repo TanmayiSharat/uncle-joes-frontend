@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Coffee, Loader2, AlertCircle, TrendingUp } from 'lucide-react';
-import { API_BASE_URL } from '../config';
-import { motion } from 'motion/react';
+const API_BASE_URL = "https://uncle-joes-api-16192307652.us-central1.run.app";import { motion } from 'motion/react';
 
 interface MenuItem {
   name: string;
@@ -19,7 +18,8 @@ export default function MenuPage() {
   useEffect(() => {
     const fetchMenu = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/menu`);
+        const baseUrl = API_BASE_URL.endsWith('/') ? API_BASE_URL.slice(0, -1) : API_BASE_URL;
+        const response = await fetch(`${baseUrl}/menu`);
         if (!response.ok) throw new Error('Failed to fetch menu data');
         const data = await response.json();
         setMenu(data);

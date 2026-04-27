@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { MapPin, Clock, Search, AlertCircle, Loader2 } from 'lucide-react';
-import { API_BASE_URL } from '../config';
+const API_BASE_URL = "https://uncle-joes-api-16192307652.us-central1.run.app";
 import { motion } from 'motion/react';
 
 interface Location {
   city: string;
   state: string;
   address: string;
-  hours: string;
+  hours: string | Record<string, string>;
 }
 
 export default function LocationsPage() {
@@ -19,7 +19,8 @@ export default function LocationsPage() {
   useEffect(() => {
     const fetchLocations = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/locations`);
+        const baseUrl = API_BASE_URL.endsWith('/') ? API_BASE_URL.slice(0, -1) : API_BASE_URL;
+        const response = await fetch(`${baseUrl}/locations`);
         if (!response.ok) throw new Error('Failed to fetch locations');
         const data = await response.json();
         setLocations(data);
@@ -33,10 +34,15 @@ export default function LocationsPage() {
     fetchLocations();
   }, []);
 
-  const filteredLocations = locations.filter(loc => 
-    loc.city.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    loc.state.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+    const filteredLocations = locations.filter(loc => {
+    const city = loc.city ?? "";
+    const state = loc.state ?? "";
+
+    return (
+      city.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      state.toLowerCase().includes(searchTerm.toLowerCase())
+      );
+    });
 
   if (loading) {
     return (
@@ -97,7 +103,7 @@ export default function LocationsPage() {
             >
               <div className="flex justify-between items-start mb-2">
                 <h3 className="font-bold text-sm text-gray-800 group-hover:coffee-accent-text transition-colors">
-                  {loc.city}, {loc.state}
+                  {loc.city || "Unknown City"}, {loc.state || "Unknown State"}
                 </h3>
                 <span className="status-badge bg-green-100 text-green-700">Open</span>
               </div>
@@ -108,7 +114,9 @@ export default function LocationsPage() {
               <div className="flex items-center gap-2 text-[10px] font-medium text-gray-400 pt-3 border-t border-gray-50">
                 <Clock className="w-3 h-3" />
                 <span className="whitespace-pre-line leading-tight">
-                  {loc.hours}
+                  {typeof loc.hours === "string"
+                  ? loc.hours
+                  : Object.entries(loc.hours).map(([day, time]) => `${day}: ${time}`).join("\n")}
                 </span>
               </div>
             </motion.div>

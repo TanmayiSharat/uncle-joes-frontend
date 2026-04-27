@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { Coffee, MapPin, Menu as MenuIcon } from 'lucide-react';
 
+
 export default function Navbar() {
   const location = useLocation();
 
